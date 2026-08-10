@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 11 Meses, Mi Amor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&family=Gloria+Hallelujah&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --text-light: #f0f0f0;
+            --pink: #ff5d8f;
+            --cyan: #4cd4e0;
+            --yellow: #ffd93d;
+            --purple: #c084fc;
+            --orange: #ff9f43;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 93, 143, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(76, 212, 224, 0.1) 0%, transparent 20%);
+            color: var(--text-light);
+            font-family: 'Caveat', cursive;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        /* Contenedor principal tipo pizarra/collage */
+        .board {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Título Principal */
+        .main-title {
+            font-family: 'Permanent Marker', cursive;
+            text-align: center;
+            font-size: 3rem;
+            color: var(--pink);
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            transform: rotate(-2deg);
+            animation: fadeIn 2s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Corazón SVG con el número 11 */
+        .heart-svg {
+            width: 50px;
+            height: 50px;
+            vertical-align: middle;
+            filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.5));
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Cajas de texto estilo notas */
+        .note {
+            background: #fff;
+            color: #333;
+            padding: 25px;
+            margin: 40px 0;
+            border-radius: 2px;
+            position: relative;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+            font-size: 1.4rem;
+            line-height: 1.6;
+            transition: transform 0.3s ease;
+        }
+
+        .note:hover {
+            transform: scale(1.02) rotate(0deg) !important;
+            z-index: 10;
+        }
+
+        /* Colores y rotaciones para las notas */
+        .note-pink { background: #ffc2d1; transform: rotate(1.5deg); }
+        .note-yellow { background: #fff3b0; transform: rotate(-1deg); }
+        .note-cyan { background: #b2ebf2; transform: rotate(1deg); }
+        .note-purple { background: #e1bee7; transform: rotate(-1.5deg); }
+        .note-orange { background: #ffccbc; transform: rotate(0.5deg); }
+
+        .note h2 {
+            font-family: 'Gloria Hallelujah', cursive;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #222;
+            border-bottom: 2px dashed rgba(0,0,0,0.2);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .note p {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* Fotos tipo Polaroid */
+        .photo-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 15px 15px 50px 15px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.6);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+            max-width: 250px;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            filter: contrast(1.1) saturate(1.1);
+        }
+
+        .polaroid:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            z-index: 20;
+            box-shadow: 10px 10px 25px rgba(0,0,0,0.8);
+        }
+
+        .polaroid p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: #555;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Rotación individual de fotos */
+        .rot-left { transform: rotate(-5deg); }
+        .rot-right { transform: rotate(4deg); }
+        .rot-center { transform: rotate(-1deg); }
+
+        /* Dibujos / Stickers */
+        .sticker {
+            position: absolute;
+            width: 120px;
+            z-index: 5;
+            filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.5));
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .stitch-img {
+            width: 150px;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 10px var(--cyan));
+            transition: transform 0.3s ease;
+        }
+
+        /* Final Section */
+        .final-message {
+            text-align: center;
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.8rem;
+            color: var(--yellow);
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 2px dashed var(--pink);
+            border-bottom: 2px dashed var(--cyan);
+        }
+
+        /* Reproductor de música flotante */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.5);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .music-player span {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            color: #333;
+            font-size: 1.2rem;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px) rotate(-2deg); }
+            to { opacity: 1; transform: translateY(0) rotate(-2deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(5deg); }
+            50% { transform: translateY(-15px) rotate(-5deg); }
+        }
+
+        /* Corazones flotantes de fondo */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title { font-size: 2rem; gap: 8px; }
+            .heart-svg { width: 35px; height: 35px; }
+            .note { font-size: 1.2rem; padding: 20px; }
+            .note h2 { font-size: 1.5rem; }
+            .polaroid { max-width: 90%; transform: rotate(0deg) !important; }
+            .sticker { display: none; } 
+            .music-player { bottom: 10px; right: 10px; }
+            .music-player span { display: none; } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo de corazones flotantes -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Reproductor de música -->
+    <div class="music-player">
+        <span>Nuestra Canción 🎵</span>
+        <audio id="miMusica" controls loop src="musica1.mp3"></audio>
+    </div>
+
+    <div class="board">
+        
+        <!-- Título Principal con Corazones SVG -->
+        <h1 class="main-title">
+            <svg class="heart-svg" viewBox="0 0 24 24">
+                <path fill="#ff5d8f" d="M12,21.35l-1.45-1.32C5.4,15.36,2,12.28,2,8.5C2,5.42,4.42,3,7.5,3c1.74,0,3.41,0.81,4.5,2.09C13.09,3.81,14.76,3,16.5,3 C19.58,3,22,5.42,22,8.5c0,3.78-3.4,6.86-8.55,11.54L12,21.35z" stroke="white" stroke-width="0.5"/>
+                <text x="12" y="13" text-anchor="middle" font-family="Permanent Marker, cursive" font-size="7" fill="white">11</text>
+            </svg>
+            FELICES 11 MESES, MI AMOR
+            <svg class="heart-svg" viewBox="0 0 24 24">
+                <path fill="#ff5d8f" d="M12,21.35l-1.45-1.32C5.4,15.36,2,12.28,2,8.5C2,5.42,4.42,3,7.5,3c1.74,0,3.41,0.81,4.5,2.09C13.09,3.81,14.76,3,16.5,3 C19.58,3,22,5.42,22,8.5c0,3.78-3.4,6.86-8.55,11.54L12,21.35z" stroke="white" stroke-width="0.5"/>
+                <text x="12" y="13" text-anchor="middle" font-family="Permanent Marker, cursive" font-size="7" fill="white">11</text>
+            </svg>
+        </h1>
+        
+        <!-- Dibujo Stitch 1 (Arriba) -->
+        <div style="text-align: center; margin-bottom: 40px;">
+            <img src="dibujo1.png" alt="Stitch 1" class="stitch-img">
+        </div>
+
+        <!-- Fotos Superiores -->
+        <div class="photo-container">
+            <div class="polaroid rot-left">
+                <img src="imagen1.jpg" alt="Nosotros 1">
+                <p>Nuestro inicio</p>
+            </div>
+            <div class="polaroid rot-right">
+                <img src="imagen2.jpg" alt="Nosotros 2">
+                <p>Mi persona favorita</p>
+            </div>
+            <div class="polaroid rot-center">
+                <img src="imagen3.jpg" alt="Nosotros 3">
+                <p>Risas infinitas</p>
+            </div>
+        </div>
+
+        <!-- Sección 1: Te elegí a ti -->
+        <div class="note note-pink">
+            <h2>💕 Te elegí a ti Amorxito</h2>
+            <p>De todas las personas que pude conocer, la vida quiso que nuestros caminos se cruzaran.</p>
+            <p>Y hoy, después de 11 meses juntos, te volveria a elegir una y mil veces.</p>
+            <p>Te elegí porque contigo descubrí una forma diferente de amar, porque logras hacerme feliz incluso en mis días difíciles y porque simplemente tenerte en mi vida hace que todo sea mucho más bonito.</p>
+        </div>
+
+        <!-- Sección 2: Me encantas -->
+        <div class="note note-cyan">
+            <h2>🥰 ME ENCANTAS MUCHO PRECIOSA</h2>
+            <p>Me encanta tu forma de ser, tu manera de mirarme, tus ocurrencias, tus sonrisas y hasta esas pequeñas cosas que quizás tú no notas, pero que yo amo de ti.</p>
+            <p>Me encanta saber que tengo a alguien con quien compartir mis días, mis pensamientos, mis sueños y también mis momentos difíciles.</p>
+            <p>Después de 11 meses, sigues siendo esa persona que ocupa un lugar enorme en mi corazón.</p>
+        </div>
+
+        <!-- Fotos Intermedias -->
+        <div class="photo-container">
+            <div class="polaroid rot-right">
+                <img src="imagen4.jpg" alt="Nosotros 4">
+                <p>Mi lugar favorito</p>
+            </div>
+            <div class="polaroid rot-left">
+                <img src="imagen5.jpg" alt="Nosotros 5">
+                <p>Juntos</p>
+            </div>
+        </div>
+
+        <!-- Dibujo Stitch 2 (Mitad) -->
+        <div style="text-align: center; margin: 40px 0;">
+            <img src="dibujo2.png" alt="Stitch 2" class="stitch-img" style="transform: rotate(-5deg);">
+        </div>
+
+        <!-- Sección 3: Gracias -->
+        <div class="note note-yellow">
+            <h2>❤️ GRACIAS POR LLEGAR A MI VIDA BOMBOM</h2>
+            <p>Gracias por cada momento que hemos vivido juntos. Gracias por quererme, por cuidarme, por apoyarme y por estar a mi lado.</p>
+            <p>Gracias por todas las sonrisas que me has regalado, por cada abrazo, cada palabra bonita y cada recuerdo que hemos construido juntos.</p>
+            <p>Quizás no siempre encuentre las palabras perfectas para demostrarte lo que siento, pero quiero que sepas que valoro muchísimo tenerte en mi vida.</p>
+        </div>
+
+        <!-- Sección 4: 11 Meses contigo -->
+        <div class="note note-purple">
+            <h2>💜 11 MESES CONTIGO AMORCITO</h2>
+            <p>Ya son 11 meses de nuestra historia. 11 meses de momentos bonitos, de aprendizajes, de risas, de abrazos, de pequeños problemas que hemos superado y de recuerdos que siempre llevaré conmigo.</p>
+            <p>Y aunque todavía nos queda muchísimo por vivir, quiero seguir escribiendo nuestra historia contigo. Quiero seguir conociéndote, cuidándote, apoyándote y haciendo todo lo posible para verte feliz.</p>
+        </div>
+
+        <!-- Sección 5: Te amo mucho -->
+        <div class="note note-orange">
+            <h2>💖 TE AMO MUCHO AMOR</h2>
+            <p>No quiero prometerte que todo será perfecto, porque sé que la vida no siempre lo es. Pero sí puedo prometerte que mientras esté a tu lado, voy a intentar darte lo mejor de mí.</p>
+            <p>No quiero cambiarte ni buscar a alguien diferente. Te quiero a ti, con tu forma de ser, con tus virtudes, tus locuras y todo aquello que te hace ser tú.</p>
+            <p>Quiero que cada día puedas sentir cuánto te amo y cuánto significas para mí.</p>
+        </div>
+
+        <!-- Fotos Inferiores -->
+        <div class="photo-container">
+            <div class="polaroid rot-center">
+                <img src="imagen6.jpg" alt="Nosotros 6">
+                <p>Para siempre</p>
+            </div>
+            <div class="polaroid rot-left">
+                <img src="imagen7.jpg" alt="Nosotros 7">
+                <p>Tú y yo</p>
+            </div>
+            <div class="polaroid rot-right">
+                <img src="imagen8.jpg" alt="Nosotros 8">
+                <p>Mi todo</p>
+            </div>
+        </div>
+
+        <!-- Sección Final -->
+        <div class="note note-pink" style="transform: rotate(0deg);">
+            <h2>💖 Y AL FINAL AMORCITO...</h2>
+            <p>No sé qué nos tenga preparado el futuro, pero hay algo que sí sé: estos 11 meses contigo han sido de los capítulos más bonitos de mi vida.</p>
+            <p>No tengo todo lo que quisiera para darte, pero tengo algo que sí es completamente tuyo: mi amor sincero, mi cariño y mis ganas de seguir construyendo nuestra historia juntos.</p>
+            <p>Gracias por estos 11 meses, mi amor. Gracias por ser tú. Gracias por estar en mi vida.</p>
+        </div>
+
+        <div class="final-message">
+            <p>Te amo muchísimo, AMORCITO ❤️</p>
+            <p style="font-family: 'Caveat', cursive; font-size: 1.4rem; margin-top: 15px; color: var(--text-light);">
+                Feliz 11 meses Juntos, Mi Amor. Y que sigamos celebrando juntos nuestro aniversario. ❤️🫶
+            </p>
+        </div>
+
+        <!-- Dibujo Stitch 3 (Abajo) -->
+        <div style="text-align: center; margin-top: 30px;">
+            <img src="dibujo3.png" alt="Stitch 3" class="stitch-img" style="transform: scaleX(-1) rotate(5deg);">
+        </div>
+
+    </div>
+
+    <script>
+        // Configuración de la música
+        const audio = document.getElementById('miMusica');
+        audio.volume = 0.5; // Inicia al 50% de volumen
+
+        // Los navegadores bloquean la música automática. 
+        document.body.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+
+        // Script para generar corazones flotantes en el fondo
+        const heartsBg = document.getElementById('heartsBg');
+        const heartEmojis = ['❤️', '💕', '💖', '🫶', '✨'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            
+            const size = Math.random() * 20 + 15;
+            const startPosX = Math.random() * 100;
+            const duration = Math.random() * 5 + 5;
+            
+            heart.style.fontSize = `${size}px`;
+            heart.style.left = `${startPosX}vw`;
+            heart.style.animationDuration = `${duration}s`;
+            
+            heartsBg.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
